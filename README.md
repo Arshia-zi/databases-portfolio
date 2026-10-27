@@ -1,5 +1,33 @@
 # Personal Portfolio for the Database class <at HSBI>
 
+Author: Arshia Ziaee
+
+My partners are: 
+- Ian Edgar Arceo [portfolio link](https://github.com/IEdArc08/databases-portfolio)
+- Abdul Hadi [portfolio link](https://github.com/Xx3n0n/Portfolio---Database)
+- Artem Degtiarev [portfolio link](https://github.com/Asckord/Asckord-HSBI-Databases)
+
+In my team for the final project, I also had the following members:
+- <replace these pointy brackets with their full name>, [portfolio link]()
+- <replace these pointy brackets with their full name>, [portfolio link]()
+
+Our team final project repository is [here]()
+
+My personal profile and expectations, you can find [here](Module01/README.md#task-personal-profile).
+
+## Table of Contents
+
+- [Module 1: IoT Introduction](Module01/README.md), 
+  [Reflection 1](Reflections/ref01.md)
+- [Module 2: Hardware and Basic Electronics](Module02/README.md),
+  [Reflection 2](Reflections/ref02.md), [Reflection 3](Reflections/ref03.md)
+- ...
+
+## Miscellanious
+
+- [Hardware in my/our possession](Hardware/README.md)
+
+
 >
 > Fork this repository (or use it as template).
 > Everything that you do for this class should be documented here
@@ -41,29 +69,5 @@
 > - Slightly longer git-intro tutorial video: https://youtu.be/8Dd7KRpKeaE
 > - If you want to take a class on git and even potentially get certified:
 >   https://education.github.com/experiences/foundations_certificate
-
-Author: <replace these pointy brackets with your full name>
-
-My partner is <replace these pointy brackets with their full name>, [portfolio link](https://github.com/partner/iot-portfolio)
-
-In my team for the final project, I also had the following members:
-- <replace these pointy brackets with their full name>, [portfolio link](https://github.com/partner/iot-portfolio)
-- <replace these pointy brackets with their full name>, [portfolio link](https://github.com/partner/iot-portfolio)
-
-Our team final project repository is [here](https://github.com/somewhere/final-iot-project)
-
-My personal profile and expectations, you can find [here](Module01/README.md#task-personal-profile).
-
-## Table of Contents
-
-- [Module 1: IoT Introduction](Module01/README.md), 
-  [Reflection 1](Reflections/ref01.md)
-- [Module 2: Hardware and Basic Electronics](Module02/README.md),
-  [Reflection 2](Reflections/ref02.md), [Reflection 3](Reflections/ref03.md)
-- ...
-
-## Miscellanious
-
-- [Hardware in my/our possession](Hardware/README.md)
 
 

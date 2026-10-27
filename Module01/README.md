@@ -1,12 +1,23 @@
-# Module 1
+# Module 1: Introduction and Local-First
+
+## Learning Goals
+
+By the end of this module, I can:
+
+1. Explain how this class works: the CBL/PBL philosophy, the portfolio-based *Kombinationsprüfung*, and the "moving bar" of a first-time course.
+2. Set up my personal GitHub portfolio from the course template, with a clean first commit and a `.gitignore` that keeps databases and secrets out of Git.
+3. Set up the entire toolchain reproducibly with `uv`: one fixed Python plus SQLite, DuckDB, Datasette, and more, on Windows, macOS, or Linux, and verify it.
+4. Explain, with a measurement and not a slide, the difference between an embedded database and a client/server database, and why most local apps should not run a server.
+5. Load real rows into SQLite and query them from Python using bound parameters.
+6. Take a first LLM-generated query, run it, and begin the habit that defines this course: verify before you trust.
 
 
-> When you start editing this file, remove this description.
->
-> Usually the first things you have to document are some inspirations hinting at what
-> you might be able to build in this class, a personal profile description regarding
-> programming expertise, previous MCU knowledge, creative qualities, and expectations
 
+**What I plan to explore:** how embedded databases like SQLite work, and how they differ from client/server databases.
+
+
+
+## Task Personal Profile
 Module description
 
 ## Task Inspirations
