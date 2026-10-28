@@ -55,7 +55,7 @@ Challenges:
 
 Files: [shell-tour.txt](shell-tour.txt), [tour.sql](tour.sql)
 
-The dot-command I found most useful was: 
+The dot-command I found most useful was:
 .schema: because it shows exactly how a table was created (its columns and types) without having to run a query.
 
 .tables: because it lists every table in the database right away, so I know what I’m working with.
