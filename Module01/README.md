@@ -57,9 +57,13 @@ Files: [shell-tour.txt](shell-tour.txt), [tour.sql](tour.sql)
 
 The dot-command I found most useful was: 
 .schema: because it shows exactly how a table was created (its columns and types) without having to run a query.
+
 .tables: because it lists every table in the database right away, so I know what I’m working with.
+
 .timer on: because it shows how long a query takes, which I can use to compare queries later.
+
 .output: because it saves results straight into a file, which is handy as evidence for my portfolio.
+
 .dump: because it exports the whole database as SQL text, so I can rebuild it or put it in Git.
 
 
