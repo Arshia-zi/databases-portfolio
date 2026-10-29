@@ -13,7 +13,7 @@ In my team for the final project, I also had the following members:
 
 Our team final project repository is [here]()
 
-My personal profile and expectations, you can find [here](Module01/README.md#task-personal-profile).
+My personal profile and expectations, you can find [here](https://github.com/Arshia-zi).
 
 ## Table of Contents
 
