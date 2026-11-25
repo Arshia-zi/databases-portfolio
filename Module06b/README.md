@@ -29,13 +29,13 @@ PostgreSQL uses row locks to prevent conflicting updates from happening at the s
 
 The proves are presented on the pictures:
 
-- [Entering the server]()
+- [Entering the server](https://github.com/Arshia-zi/databases-portfolio/blob/main/Module06b/pictures/Task1.2.png)
 
-- [Adding an additional row into the table]()
+- [Adding an additional row into the table](https://github.com/Arshia-zi/databases-portfolio/blob/main/Module06b/pictures/Task1.3.png)
 
-- The 2-windows works are [1 - here]() and [2 - here]()
+- The 2-windows works are [1 - here](https://github.com/Arshia-zi/databases-portfolio/blob/main/Module06b/pictures/Task1.4a.png) and [2 - here](https://github.com/Arshia-zi/databases-portfolio/blob/main/Module06b/pictures/Task1.4b.png)
 
-- [The denied access to the server]()
+- [The denied access to the server](https://github.com/Arshia-zi/databases-portfolio/blob/main/Module06b/pictures/Task1.5.png)
 
 
 
