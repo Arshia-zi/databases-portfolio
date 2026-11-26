@@ -2,8 +2,6 @@
 
 ## Learning Goals
 
-This module gives you the opportunity to explore analytical (columnar) engines and achieve competency in moving a workload to the right engine.
-
 By the end of this module, you can:
 1. Move a table out of SQLite into **Parquet** reproducibly, from a script.
 2. Run the **same aggregate** in SQLite and DuckDB and report the difference honestly (interleaved runs, median).
