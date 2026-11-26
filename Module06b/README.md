@@ -1,3 +1,11 @@
+## Learning Goals
+
+By the end of this module, you can:
+1. Store **semi-structured data (JSON)** in SQLite and query it with `json_extract`/`json_each` and an **expression index**.
+2. Implement and evaluate a **key-value access pattern** against SQLite.
+3. Explain **ACID vs. BASE** and the **CAP theorem** in terms of the systems you actually ran.
+4. Choose an engine per workload and **defend the choice with a measurement**.
+5. Say what changes — and what gets harder — when the same data lives on a **server**.
 
 
 
