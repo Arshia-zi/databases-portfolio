@@ -2,7 +2,6 @@
 
 ## Learning Goals
 
-By the end of this module, you can:
 1. Move a table out of SQLite into **Parquet** reproducibly, from a script.
 2. Run the **same aggregate** in SQLite and DuckDB and report the difference honestly (interleaved runs, median).
 3. Read **`EXPLAIN ANALYZE`** and name the operator and row count that dominate.
