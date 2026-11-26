@@ -154,7 +154,7 @@ additional index-inclusive comparison is recorded separately.
 
 ## Round 6 — Recommendation
 
-The [recommendation to Yasmin Kaya](recommendation.md) keeps normalized tables
+The [Overview on the situation](https://github.com/Arshia-zi/databases-portfolio/blob/main/Module05/Overview%20on%20the%20situation.md) keeps normalized tables
 as the source of truth and proposes a controlled transactional report rebuild.
 Synchronization is proposed, not falsely claimed as implemented.
 
