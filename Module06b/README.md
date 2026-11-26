@@ -20,10 +20,10 @@ If the PostgreSQL server stops or the network connection fails, all connected st
 
 We ran the same UPDATE command from two different connections.
 
-- Initial value: [write your value]
-- Final value: [write your value]
-- Did one student wait? [Yes / No]
-- What happened: [briefly describe what you observed]
+- Initial value: 0 / 2
+- Final value: 2 / 4
+- Did one student wait? - At first NO, but in the second run YES
+- What happened: At the first time the commands worked very fast so the second user hasn't noticed anything. At the second run it was written to wait for the second user until the first one is done with his code. He had to wait exactly until the first user gave a command which tells the compiler that his enter is over and the second user may start the enterings
 
 PostgreSQL uses row locks to prevent conflicting updates from happening at the same time.
 
