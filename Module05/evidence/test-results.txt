@@ -1,0 +1,71 @@
+Command: uv run python -B -m unittest discover -s Module05/tests -v
+
+test_delete_anomaly_loses_flat_price_but_not_part ... ok
+test_insert_anomaly_needs_null_job_placeholder ... ok
+test_normalized_part_insert_needs_no_job ... ok
+test_normalized_site_update_changes_one_row ... ok
+test_update_anomaly_creates_two_site_values ... ok
+test_benchmark_has_five_samples_and_positive_medians ... ok
+test_candidate_key_is_minimal_under_model ... ok
+test_candidate_key_is_unique ... ok
+test_dashboard_outputs_are_equivalent ... ok
+test_denormalized_update_affects_four_thousand_rows ... ok
+test_expected_table_counts ... ok
+test_foreign_keys_and_integrity ... ok
+test_index_experiment_has_five_samples_and_restores_index ... ok
+test_indexed_and_unindexed_plans_are_distinct ... ok
+test_job_functional_dependencies_hold ... ok
+test_join_reconstructs_flat_relation_both_directions ... ok
+test_machine_to_site_dependency_holds ... ok
+test_normalized_update_affects_one_row ... ok
+test_part_has_ten_values_from_k_one_to_ten ... ok
+test_part_to_price_dependency_holds ... ok
+test_query_plans_are_captured ... ok
+test_storage_measurements_are_positive_when_available ... ok
+test_update_benchmarks_restore_original_state ... ok
+test_curiosities_are_prepared_not_claimed_as_shared ... ok
+test_recommendation_uses_measured_evidence ... ok
+test_saved_benchmark_summary_is_parseable ... ok
+
+----------------------------------------------------------------------
+Ran 26 tests in 8.623s
+
+OK
+
+Post-audit documentation and regression extension (2026-11-17)
+---------------------------------------------------------------------
+Command: uv run python -B -m unittest discover -s Module05/tests -v
+
+Five additional portfolio tests verify:
+- the reflection-preparation report and human-only boundary;
+- the measured-concept learning guide;
+- separation of the fresh audit run from historical timing evidence;
+- every relative Markdown link under Module05;
+- accurate treatment of the later Module 6a DuckDB work.
+
+The first development run of the new README assertion compared a literal phrase
+across a Markdown line wrap and failed. The documentation was correct; the test
+was changed to normalize whitespace. The final run was:
+
+----------------------------------------------------------------------
+Ran 31 tests in 7.804s
+
+OK
+
+Final publication verification (2026-11-17)
+-------------------------------------------
+Command: uv run python -B -m unittest discover -s Module05/tests -v
+
+Four additional publication tests verify:
+- the published Reflection 05 matches the student-supplied text exactly;
+- all four group members, GitHub URLs, and the Tunay absence boundary are present;
+- the example discussion remains clearly labeled as illustrative rather than a verified transcript;
+- the group-document cross-check retains its PDF-access limitation, corrected functional
+  dependency, implemented ER-schema distinction, and supplied benchmark values.
+
+The final run was:
+
+----------------------------------------------------------------------
+Ran 35 tests in 7.692s
+
+OK

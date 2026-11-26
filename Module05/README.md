@@ -18,8 +18,8 @@ it does not claim that every member co-authored every file in this personal port
 |---|---|---|
 | Isa Babayev | [GitHub portfolio](https://github.com/isa-babayev-ibabayev/databases-portfolio) | Round 1 functional dependencies; Round 5 price, update, query, storage, and index measurements; Round 6 recommendation |
 | Rayan Slassi | [GitHub portfolio](https://github.com/rayansls/Databases) | Round 1 LLM FD comparison; Round 3 build; Round 4 race, database, and performance work |
-| Arshia Ziaee | [GitHub profile](https://github.com/Arshia-zi) | ER sketches, with Asmin |
-| Asmin Metin | [GitHub portfolio](https://github.com/asminmetin/databases-portfolio) | ER sketches, with Arshia |
+| Arshia Ziaee | [GitHub profile](https://github.com/Arshia-zi) | ER sketches, with Asmin, Decide and defend |
+| Asmin Metin | [GitHub portfolio](https://github.com/asminmetin/databases-portfolio) | ER sketches, with Arshia, Break it: Cause the Anomalies |
 
 Tunay was absent for this Module 5 session and is not credited with these contributions. Group
 membership in other course modules is separate.
@@ -30,8 +30,6 @@ Published academic documentation:
 - [My Reflection 05](../Reflections/ref05.md)
 - [Group Document Technical Cross-check](group-document-technical-crosscheck.md)
 - [Normalization Notes](normalization-notes.md)
-- [Recommendation](recommendation.md)
-- [Reflection Preparation Report](reflection-preparation-report.md)
 - [Professor Demonstration](professor-demo.md)
 
 ## What this module builds
