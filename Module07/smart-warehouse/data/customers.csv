@@ -1,0 +1,21 @@
+customer_id,customer_name,email,city,country
+1,Lena Mueller,customer00001@example.com,Bielefeld,Germany
+2,Thomas Wagner,customer00002@example.com,Berlin,Germany
+3,Sam Koch,customer00003@example.com,Bielefeld,Germany
+4,Sam Wagner,customer00004@example.com,Hannover,Germany
+5,Sam Becker,customer00005@example.com,Berlin,Germany
+6,Jonas Koch,customer00006@example.com,Hamburg,Germany
+7,Alex Fischer,customer00007@example.com,Hannover,Germany
+8,Lena Klein,customer00008@example.com,Hamburg,Germany
+9,Sarah Wagner,customer00009@example.com,Hamburg,Germany
+10,Thomas Weber,customer00010@example.com,Cologne,Germany
+11,Thomas Klein,customer00011@example.com,Hamburg,Germany
+12,Nora Schmidt,customer00012@example.com,Bielefeld,Germany
+13,Jonas Wolf,customer00013@example.com,Bielefeld,Germany
+14,Lena Weber,customer00014@example.com,Dortmund,Germany
+15,Laura Koch,customer00015@example.com,Hamburg,Germany
+16,Nora Wagner,customer00016@example.com,Hannover,Germany
+17,Thomas Mueller,customer00017@example.com,Hannover,Germany
+18,Daniel Schmidt,customer00018@example.com,Bielefeld,Germany
+19,Daniel Weber,customer00019@example.com,Cologne,Germany
+20,Laura Hoffmann,customer00020@example.com,Hannover,Germany

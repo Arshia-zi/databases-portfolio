@@ -1,0 +1,5 @@
+E-reader PocketLabs M01 - Manual
+
+Fictional document for the Smart Warehouse course project.
+Product ID: 15
+Not a real manufacturer document.

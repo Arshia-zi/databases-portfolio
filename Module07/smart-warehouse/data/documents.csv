@@ -1,0 +1,31 @@
+document_id,product_id,document_name,document_type,file_path,uploaded_by,uploaded_at
+1,1,Graphics Card NovaTech M01 - Manual,Manual,documents/generated/DOC-00001.txt,1,2026-09-01 09:00:00
+2,2,Mouse ClickLab M01 - Manual,Manual,documents/generated/DOC-00002.txt,1,2026-09-01 09:00:00
+3,3,Smartphone PocketLabs M01 - Manual,Manual,documents/generated/DOC-00003.txt,1,2026-09-01 09:00:00
+4,4,Wi-Fi Router NetForge M01 - Manual,Manual,documents/generated/DOC-00004.txt,1,2026-09-01 09:00:00
+5,5,HDMI Cable WireLab M01 - Manual,Manual,documents/generated/DOC-00005.txt,1,2026-09-01 09:00:00
+6,6,24-inch Monitor ViewCraft M01 - Manual,Manual,documents/generated/DOC-00006.txt,1,2026-09-01 09:00:00
+7,7,Processor CorePeak M01 - Manual,Manual,documents/generated/DOC-00007.txt,1,2026-09-01 09:00:00
+8,8,Keyboard ClickLab M01 - Manual,Manual,documents/generated/DOC-00008.txt,1,2026-09-01 09:00:00
+9,9,Tablet PocketLabs M01 - Manual,Manual,documents/generated/DOC-00009.txt,1,2026-09-01 09:00:00
+10,10,Network Switch NetForge M01 - Manual,Manual,documents/generated/DOC-00010.txt,1,2026-09-01 09:00:00
+11,11,USB-C Cable WireLab M01 - Manual,Manual,documents/generated/DOC-00011.txt,1,2026-09-01 09:00:00
+12,12,27-inch Monitor ViewCraft M01 - Manual,Manual,documents/generated/DOC-00012.txt,1,2026-09-01 09:00:00
+13,13,RAM Kit ByteWorks M01 - Manual,Manual,documents/generated/DOC-00013.txt,1,2026-09-01 09:00:00
+14,14,Headset WaveGear M01 - Manual,Manual,documents/generated/DOC-00014.txt,1,2026-09-01 09:00:00
+15,15,E-reader PocketLabs M01 - Manual,Manual,documents/generated/DOC-00015.txt,1,2026-09-01 09:00:00
+16,16,Access Point LinkWorks M01 - Manual,Manual,documents/generated/DOC-00016.txt,1,2026-09-01 09:00:00
+17,17,USB Charger VoltWorks M01 - Manual,Manual,documents/generated/DOC-00017.txt,1,2026-09-01 09:00:00
+18,18,32-inch Monitor PixelWorks M01 - Manual,Manual,documents/generated/DOC-00018.txt,1,2026-09-01 09:00:00
+19,19,SSD ByteWorks M01 - Manual,Manual,documents/generated/DOC-00019.txt,1,2026-09-01 09:00:00
+20,20,Webcam WaveGear M01 - Manual,Manual,documents/generated/DOC-00020.txt,1,2026-09-01 09:00:00
+21,21,Smartwatch PulseTech M01 - Manual,Manual,documents/generated/DOC-00021.txt,1,2026-09-01 09:00:00
+22,22,Mesh Node LinkWorks M01 - Manual,Manual,documents/generated/DOC-00022.txt,1,2026-09-01 09:00:00
+23,23,Power Bank VoltWorks M01 - Manual,Manual,documents/generated/DOC-00023.txt,1,2026-09-01 09:00:00
+24,24,Portable Monitor PixelWorks M01 - Manual,Manual,documents/generated/DOC-00024.txt,1,2026-09-01 09:00:00
+25,25,Motherboard NovaTech M01 - Manual,Manual,documents/generated/DOC-00025.txt,1,2026-09-01 09:00:00
+26,26,Game Controller ClickLab M01 - Manual,Manual,documents/generated/DOC-00026.txt,1,2026-09-01 09:00:00
+27,27,Rugged Phone PulseTech M01 - Manual,Manual,documents/generated/DOC-00027.txt,1,2026-09-01 09:00:00
+28,28,Network Adapter NetForge M01 - Manual,Manual,documents/generated/DOC-00028.txt,1,2026-09-01 09:00:00
+29,29,USB Hub WireLab M01 - Manual,Manual,documents/generated/DOC-00029.txt,1,2026-09-01 09:00:00
+30,30,Ultrawide Monitor ViewCraft M01 - Manual,Manual,documents/generated/DOC-00030.txt,1,2026-09-01 09:00:00

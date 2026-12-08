@@ -1,0 +1,31 @@
+product_id,sku,product_name,category_id,brand,price_cents,weight_grams,reorder_level
+1,EL-0001,Graphics Card NovaTech M01,1,NovaTech,49900,1400,10
+2,EL-0002,Mouse ClickLab M01,2,ClickLab,2900,100,10
+3,EL-0003,Smartphone PocketLabs M01,3,PocketLabs,39900,190,10
+4,EL-0004,Wi-Fi Router NetForge M01,4,NetForge,8900,600,10
+5,EL-0005,HDMI Cable WireLab M01,5,WireLab,1200,80,10
+6,EL-0006,24-inch Monitor ViewCraft M01,6,ViewCraft,12900,3500,10
+7,EL-0007,Processor CorePeak M01,1,CorePeak,24900,100,10
+8,EL-0008,Keyboard ClickLab M01,2,ClickLab,5900,800,10
+9,EL-0009,Tablet PocketLabs M01,3,PocketLabs,29900,500,10
+10,EL-0010,Network Switch NetForge M01,4,NetForge,6900,500,10
+11,EL-0011,USB-C Cable WireLab M01,5,WireLab,900,60,10
+12,EL-0012,27-inch Monitor ViewCraft M01,6,ViewCraft,24900,4500,10
+13,EL-0013,RAM Kit ByteWorks M01,1,ByteWorks,5900,120,10
+14,EL-0014,Headset WaveGear M01,2,WaveGear,6900,350,10
+15,EL-0015,E-reader PocketLabs M01,3,PocketLabs,12900,200,10
+16,EL-0016,Access Point LinkWorks M01,4,LinkWorks,10900,400,10
+17,EL-0017,USB Charger VoltWorks M01,5,VoltWorks,2500,120,10
+18,EL-0018,32-inch Monitor PixelWorks M01,6,PixelWorks,34900,6000,10
+19,EL-0019,SSD ByteWorks M01,1,ByteWorks,7900,65,10
+20,EL-0020,Webcam WaveGear M01,2,WaveGear,4500,150,10
+21,EL-0021,Smartwatch PulseTech M01,3,PulseTech,14900,50,10
+22,EL-0022,Mesh Node LinkWorks M01,4,LinkWorks,9900,350,10
+23,EL-0023,Power Bank VoltWorks M01,5,VoltWorks,3500,250,10
+24,EL-0024,Portable Monitor PixelWorks M01,6,PixelWorks,15900,900,10
+25,EL-0025,Motherboard NovaTech M01,1,NovaTech,14900,900,10
+26,EL-0026,Game Controller ClickLab M01,2,ClickLab,4900,250,10
+27,EL-0027,Rugged Phone PulseTech M01,3,PulseTech,34900,300,10
+28,EL-0028,Network Adapter NetForge M01,4,NetForge,1900,50,10
+29,EL-0029,USB Hub WireLab M01,5,WireLab,2900,100,10
+30,EL-0030,Ultrawide Monitor ViewCraft M01,6,ViewCraft,44900,7500,10
