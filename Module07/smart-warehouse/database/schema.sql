@@ -25,11 +25,13 @@ CREATE TABLE IF NOT EXISTS products (
     price_cents INTEGER NOT NULL CHECK (price_cents >= 0),
     weight_grams INTEGER NOT NULL CHECK (weight_grams > 0),
     reorder_level INTEGER NOT NULL DEFAULT 10
-        CHECK (reorder_level >= 0), --(CHECK — prevents incorrect values, such as a negative price.)
+        CHECK (reorder_level >= 0), 
 
-    FOREIGN KEY (category_id) --(FOREIGN KEY — connects the product to its category.)
+    FOREIGN KEY (category_id) 
         REFERENCES categories(category_id)
 );
+--(CHECK — prevents incorrect values, such as a negative price.)
+--(FOREIGN KEY — connects the product to its category.)
 
 
 -- ======================================
