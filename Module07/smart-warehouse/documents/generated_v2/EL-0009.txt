@@ -1,0 +1,4 @@
+Tablet PocketLabs M01
+SKU: EL-0009
+Weight: 500 grams
+Fictional documentation for the Smart Warehouse course project.

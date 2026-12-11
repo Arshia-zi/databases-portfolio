@@ -1,0 +1,4 @@
+SSD ByteWorks M01
+SKU: EL-0019
+Weight: 65 grams
+Fictional documentation for the Smart Warehouse course project.

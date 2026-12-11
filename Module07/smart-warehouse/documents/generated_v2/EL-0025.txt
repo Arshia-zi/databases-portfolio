@@ -1,0 +1,4 @@
+Motherboard NovaTech M01
+SKU: EL-0025
+Weight: 900 grams
+Fictional documentation for the Smart Warehouse course project.

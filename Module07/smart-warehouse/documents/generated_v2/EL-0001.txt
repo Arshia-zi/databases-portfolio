@@ -1,0 +1,4 @@
+Graphics Card NovaTech M01
+SKU: EL-0001
+Weight: 1400 grams
+Fictional documentation for the Smart Warehouse course project.

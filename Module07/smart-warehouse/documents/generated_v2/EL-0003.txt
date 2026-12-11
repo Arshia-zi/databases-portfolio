@@ -1,0 +1,4 @@
+Smartphone PocketLabs M01
+SKU: EL-0003
+Weight: 190 grams
+Fictional documentation for the Smart Warehouse course project.

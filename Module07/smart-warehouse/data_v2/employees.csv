@@ -1,0 +1,6 @@
+employee_id,first_name,last_name,role,hire_date,is_active
+1,Daniel,Weber,Manager,2025-01-15,1
+2,Lena,Schmidt,Warehouse Worker,2025-01-15,1
+3,Jonas,Klein,Order Picker,2025-01-15,1
+4,Sarah,Klein,Goods-in Clerk,2025-01-15,1
+5,Mina,Wagner,Manager,2025-01-15,1

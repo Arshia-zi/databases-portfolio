@@ -1,0 +1,4 @@
+Processor CorePeak M01
+SKU: EL-0007
+Weight: 100 grams
+Fictional documentation for the Smart Warehouse course project.

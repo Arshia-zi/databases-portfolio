@@ -1,0 +1,4 @@
+Power Bank VoltWorks M01
+SKU: EL-0023
+Weight: 250 grams
+Fictional documentation for the Smart Warehouse course project.

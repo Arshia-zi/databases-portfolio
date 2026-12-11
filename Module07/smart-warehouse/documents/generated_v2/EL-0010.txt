@@ -1,0 +1,4 @@
+Network Switch NetForge M01
+SKU: EL-0010
+Weight: 500 grams
+Fictional documentation for the Smart Warehouse course project.

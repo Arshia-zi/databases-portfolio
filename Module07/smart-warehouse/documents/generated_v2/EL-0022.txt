@@ -1,0 +1,4 @@
+Mesh Node LinkWorks M01
+SKU: EL-0022
+Weight: 350 grams
+Fictional documentation for the Smart Warehouse course project.

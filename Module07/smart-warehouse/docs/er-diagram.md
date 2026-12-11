@@ -1,44 +1,20 @@
-# Smart Warehouse - ER Diagram
+# Smart Warehouse - ER Diagram (Version 2)
 
 ## Database Relationships
 
 ```mermaid
 erDiagram
-
     categories ||..o{ products : contains
     categories |o..o{ locations : restricts
-
-    products ||..o{ movements : tracks
-    products ||..o{ order_items : ordered_in
-    products ||..o{ documents : has
-
-    employees ||..o{ movements : performs
-    employees |o..o{ orders : assigned_to
-    employees ||..o{ documents : uploads
-
+    locations ||..o{ products : stores
     customers ||..o{ orders : places
-    orders ||..o{ order_items : contains
-
-    locations |o..o{ movements : source
-    locations |o..o{ movements : destination
-
-    order_items |o..o{ movements : associated_with
+    employees |o..o{ orders : handles
+    products ||..o{ orders : ordered_in
 
     categories {
         INTEGER category_id PK
         TEXT category_name UK
         TEXT description
-    }
-
-    products {
-        INTEGER product_id PK
-        TEXT sku UK
-        TEXT product_name
-        INTEGER category_id FK
-        TEXT brand
-        INTEGER price_cents
-        INTEGER weight_grams
-        INTEGER reorder_level
     }
 
     locations {
@@ -51,6 +27,20 @@ erDiagram
         INTEGER allowed_category_id FK
         INTEGER capacity_units
         TEXT location_type
+    }
+
+    products {
+        INTEGER product_id PK
+        TEXT sku UK
+        TEXT product_name
+        INTEGER category_id FK
+        TEXT brand
+        INTEGER price_cents
+        INTEGER weight_grams
+        INTEGER reorder_level
+        INTEGER location_id FK
+        INTEGER quantity
+        TEXT file_path
     }
 
     employees {
@@ -74,59 +64,36 @@ erDiagram
         INTEGER order_id PK
         INTEGER customer_id FK
         INTEGER assigned_employee_id FK
-        TEXT order_date
-        TEXT status
-    }
-
-    order_items {
-        INTEGER order_item_id PK
-        INTEGER order_id FK
         INTEGER product_id FK
         INTEGER quantity
         INTEGER unit_price_cents
-    }
-
-    documents {
-        INTEGER document_id PK
-        INTEGER product_id FK
-        TEXT document_name
-        TEXT document_type
-        TEXT file_path
-        INTEGER uploaded_by FK
-        TEXT uploaded_at
-    }
-
-    movements {
-        INTEGER movement_id PK
-        INTEGER product_id FK
-        INTEGER employee_id FK
-        INTEGER from_location_id FK
-        INTEGER to_location_id FK
-        INTEGER quantity
-        TEXT movement_type
-        TEXT movement_date
-        INTEGER order_item_id FK
-        TEXT reference_code UK
+        TEXT order_date
+        TEXT status
     }
 ```
 
 ## Legend
 
-- PK: Primary Key
-- FK: Foreign Key
-- UK: Unique Key
-- One-to-many: One record can relate to multiple records.
-- Optional relationship: A foreign key may be NULL.
+- PK: Primary key.
+- FK: Foreign key.
+- UK: Unique key.
+- Each product belongs to exactly one category and one current location.
+- Each order references exactly one customer and one product, and optionally one employee.
+- Each location has zero or one allowed category. A storage location must have one; a packing location may have none.
+- All six foreign-key relationships are non-identifying; child records have their own primary keys.
 
-## Composite Unique Constraints
+## Composite Unique Constraint
 
-- locations: section, rack, level, bin
-- order_items: order_id, product_id
+- `locations`: (`section`, `rack`, `level`, `bin`).
 
 ## Inventory View
 
-The inventory view calculates the current quantity of
-each product at each location using the movements table.
+The `inventory` view reads `product_id`, `location_id` and `quantity` from `products`, excluding zero-stock records. It is not a separate table and does not store a second copy of stock.
 
-It is a calculated view, not an independent table.
+## Scope and Limitations
 
+- Six tables, six foreign keys and one view.
+- One location per SKU at a time; partial transfers between locations are not supported.
+- One product type per order, with one or more units.
+- At most one documentation path per product.
+- No product movement history or movement-specific employee attribution. Employees may be assigned to orders.

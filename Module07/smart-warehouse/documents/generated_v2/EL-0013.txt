@@ -1,0 +1,4 @@
+RAM Kit ByteWorks M01
+SKU: EL-0013
+Weight: 120 grams
+Fictional documentation for the Smart Warehouse course project.

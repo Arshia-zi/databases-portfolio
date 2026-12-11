@@ -1,5 +1,5 @@
-"""Import a complete Smart Warehouse CSV dataset safely into SQLite.
-Run from the project root: python scripts/ingest.py
+"""Import the six-table Smart Warehouse v2 snapshot safely into SQLite.
+Run: python scripts/ingest.py
 """
 import csv
 import sqlite3
@@ -9,9 +9,12 @@ from pathlib import Path
 from contract import MODELS, DB_PATH, make_engine, verify_schema
 
 ROOT = Path(__file__).resolve().parents[1]
+DATA_DIR = ROOT / "data_v2"
 
 
-# 1. Read and validate CSV records using the existing Pydantic contract.
+# ======================================
+# 1. Read and validate CSV records
+# ======================================
 def read_data(data_dir):
     data = {}
     for name, model in MODELS.items():
@@ -27,7 +30,7 @@ def read_data(data_dir):
                 try:
                     if None in raw or any(v is None for v in raw.values()):
                         raise ValueError("Wrong number of CSV fields")
-                    # Empty optional CSV fields represent SQL NULL.
+                    # A blank optional CSV field represents SQL NULL.
                     row = model.model_validate({k: None if v == "" else v
                                                 for k, v in raw.items()}).model_dump()
                     key = row[columns[0]]
@@ -39,78 +42,77 @@ def read_data(data_dir):
                     raise ValueError(f"{path.name}, CSV record {line}: {exc}") from exc
         if not rows:
             raise ValueError(f"{path.name}: no data records")
-        if name == "movements":
-            rows.sort(key=lambda r: (r["movement_date"], r["movement_id"]))
         data[name] = rows
         print(f"Validated {path.name}: {len(rows):,} records")
     return data
 
 
-# 2. Check cross-record movement rules before writing to the database.
-# These checks complement the later SQLite triggers; they do not replace them.
-def check_movements(data):
-    products = {r["product_id"]: r for r in data["products"]}
+# ======================================
+# 2. Validate relationships and business rules
+# ======================================
+def check_data(data, root=ROOT):
+    categories = {r["category_id"] for r in data["categories"]}
     locations = {r["location_id"]: r for r in data["locations"]}
+    products = {r["product_id"]: r for r in data["products"]}
     employees = {r["employee_id"]: r for r in data["employees"]}
-    items = {r["order_item_id"]: r for r in data["order_items"]}
-    orders = {r["order_id"]: r for r in data["orders"]}
-    stock = defaultdict(int)
+    customers = {r["customer_id"] for r in data["customers"]}
+
+    for name, column in [("categories", "category_name"), ("locations", "location_code"),
+                         ("products", "sku"), ("customers", "email")]:
+        if len({r[column] for r in data[name]}) != len(data[name]):
+            raise ValueError(f"{name}: duplicate {column}")
+
+    addresses = set()
+    for location in locations.values():
+        allowed = location["allowed_category_id"]
+        if allowed is not None and allowed not in categories:
+            raise ValueError(f"Location {location['location_id']}: unknown category")
+        address = tuple(location[c] for c in ("section", "rack", "level", "bin"))
+        # SQLite UNIQUE permits repeated combinations containing NULL.
+        if None not in address:
+            if address in addresses:
+                raise ValueError(f"Duplicate location address: {address}")
+            addresses.add(address)
+
     used = defaultdict(int)
-    picked = defaultdict(int)
-    shipped = defaultdict(int)
-    returned = defaultdict(int)
-    packing_by_item = defaultdict(int)
-    kinds = {"RECEIVE": (None, "STORAGE"), "RETURN": (None, "STORAGE"),
-             "TRANSFER": ("STORAGE", "STORAGE"), "PICK": ("STORAGE", "PACKING"),
-             "SHIP": ("PACKING", None)}
-    for row in data["movements"]:
-        p, q, kind = row["product_id"], row["quantity"], row["movement_type"]
-        src, dst, item_id = row["from_location_id"], row["to_location_id"], row["order_item_id"]
-        label = f"Movement {row['movement_id']}"
-        def require(condition, message):
-            if not condition:
-                raise ValueError(f"{label}: {message}")
-        require(p in products and row["employee_id"] in employees, "Unknown product or employee")
-        require(employees[row["employee_id"]]["is_active"] == 1, "Inactive employee")
-        require(src is None or src in locations, "Unknown source location")
-        require(dst is None or dst in locations, "Unknown destination location")
-        actual_types = (locations[src]["location_type"] if src is not None else None,
-                        locations[dst]["location_type"] if dst is not None else None)
-        require(actual_types == kinds[kind], "Incorrect location type")
-        if item_id is not None:
-            require(item_id in items, "Unknown order item")
-            item = items[item_id]
-            require(item["product_id"] == p, "Product does not match order item")
-            require(item["order_id"] in orders, "Unknown order")
-            require(row["movement_date"][:10] >= orders[item["order_id"]]["order_date"],
-                    "Movement precedes order")
-        if kind == "PICK":
-            picked[item_id] += q
-            require(picked[item_id] <= items[item_id]["quantity"], "Picked too many units")
-            packing_by_item[item_id, dst] += q
-        elif kind == "SHIP":
-            require(packing_by_item[item_id, src] >= q, "Not enough units picked for this order at packing location")
-            packing_by_item[item_id, src] -= q
-            shipped[item_id] += q
-            require(shipped[item_id] <= items[item_id]["quantity"], "Shipped too many units")
-        elif kind == "RETURN":
-            returned[item_id] += q
-            require(returned[item_id] <= shipped[item_id], "Returned more than shipped")
-        if src is not None:
-            require(stock[p, src] >= q, "Insufficient stock")
-            stock[p, src] -= q
-            used[src] -= q
-        if dst is not None:
-            allowed = locations[dst]["allowed_category_id"]
-            require(allowed is None or allowed == products[p]["category_id"], "Wrong product category")
-            require(used[dst] + q <= locations[dst]["capacity_units"], "Capacity exceeded")
-            stock[p, dst] += q
-            used[dst] += q
-    print("Movement history validation passed.")
-    return {key: qty for key, qty in stock.items() if qty != 0}
+    expected_stock = {}
+    root = root.resolve()
+    for p in products.values():
+        label = f"Product {p['product_id']}"
+        if p["category_id"] not in categories or p["location_id"] not in locations:
+            raise ValueError(f"{label}: unknown category or location")
+        location = locations[p["location_id"]]
+        allowed = location["allowed_category_id"]
+        if allowed is not None and allowed != p["category_id"]:
+            raise ValueError(f"{label}: incorrect storage category")
+        used[p["location_id"]] += p["quantity"]
+        if used[p["location_id"]] > location["capacity_units"]:
+            raise ValueError(f"{label}: location capacity exceeded")
+        if p["file_path"] is not None:
+            path = (root / p["file_path"]).resolve()
+            if not path.is_relative_to(root) or not path.is_file():
+                raise ValueError(f"{label}: missing or invalid document path: {p['file_path']}")
+        if p["quantity"] > 0:
+            expected_stock[p["product_id"], p["location_id"]] = p["quantity"]
+
+    for order in data["orders"]:
+        label = f"Order {order['order_id']}"
+        if order["customer_id"] not in customers or order["product_id"] not in products:
+            raise ValueError(f"{label}: unknown customer or product")
+        eid = order["assigned_employee_id"]
+        if eid is not None and (eid not in employees or employees[eid]["is_active"] != 1):
+            raise ValueError(f"{label}: unknown or inactive assigned employee")
+        # Orders are historical snapshot records, NOT new shipments.
+        # Do not deduct or restore their quantities during ingestion.
+        # Open orders do not reserve stock under our current data contract.
+
+    print("Data checks passed: relationships, stock, categories, capacity and documents.")
+    return expected_stock
 
 
-# 3. Import everything in one transaction, using bound parameters.
+# ======================================
+# 3. Import in one transaction using bound parameters
+# ======================================
 def import_data(db_path, data, expected_stock):
     if not db_path.is_file():
         raise FileNotFoundError(f"Database missing: {db_path}")
@@ -123,28 +125,35 @@ def import_data(db_path, data, expected_stock):
         counts = {name: con.execute(f"SELECT COUNT(*) FROM {name}").fetchone()[0]
                   for name in MODELS}
         already_populated = any(counts.values())
-        for name, rows in data.items():
-            # Identifiers come only from the fixed contract, never from CSV input.
+        for name in MODELS:
+            # Table/column names come from our fixed contract, not external input.
             columns = list(MODELS[name].model_fields)
-            values = [tuple(row[c] for c in columns) for row in rows]
             column_sql = ", ".join(columns)
-            if already_populated:
-                # Identical snapshot -> no-op. Different snapshot -> fail safely.
-                existing = con.execute(f"SELECT {column_sql} FROM {name}").fetchall()
-                if len(existing) != len(values) or set(existing) != set(values):
-                    raise ValueError(f"{name}: existing database differs from CSV dataset. "
-                                     "No changes made; use a separate empty database for a different dataset.")
-                print(f"{name}: {len(values):,} already imported (unchanged)")
-            else:
+            values = [tuple(row[c] for c in columns) for row in data[name]]
+            if not already_populated:
                 placeholders = ", ".join("?" for _ in columns)
                 con.executemany(f"INSERT INTO {name} ({column_sql}) VALUES ({placeholders})", values)
                 print(f"{name}: {len(values):,} inserted (pending commit)")
+            else:
+                print(f"{name}: checking {len(values):,} existing records")
+
+        # Verify the entire snapshot, including any effects of database triggers.
+        # Never overwrite existing rows or silently skip conflicting records.
+        for name in MODELS:
+            columns = list(MODELS[name].model_fields)
+            values = [tuple(row[c] for c in columns) for row in data[name]]
+            existing = con.execute(f"SELECT {', '.join(columns)} FROM {name}").fetchall()
+            if len(existing) != len(values) or set(existing) != set(values):
+                raise ValueError(f"{name}: database differs from CSV snapshot. "
+                                 "No changes committed. Use a separate empty database for a different dataset; "
+                                 "check for triggers that modify imported records.")
+            if already_populated:
+                print(f"{name}: {len(values):,} already imported (unchanged)")
         if con.execute("PRAGMA foreign_key_check").fetchall():
             raise ValueError("Foreign-key violations found")
-        actual_stock = {(p, l): q for p, l, q in con.execute(
-            "SELECT product_id, location_id, quantity FROM inventory")}
-        if actual_stock != expected_stock:
-            raise ValueError("Inventory view does not match the movement history")
+        actual_stock = con.execute("SELECT product_id, location_id, quantity FROM inventory").fetchall()
+        if len(actual_stock) != len(expected_stock) or {(p, l): q for p, l, q in actual_stock} != expected_stock:
+            raise ValueError("Inventory view does not match product quantities")
         con.commit()
         print("Inventory and foreign-key checks passed.")
         print(f"Total records in dataset: {sum(map(len, data.values())):,}")
@@ -163,8 +172,8 @@ def main():
         verify_schema(engine)
     finally:
         engine.dispose()
-    data = read_data(ROOT / "data")
-    stock = check_movements(data)
+    data = read_data(DATA_DIR)
+    stock = check_data(data)
     import_data(DB_PATH, data, stock)
 
 

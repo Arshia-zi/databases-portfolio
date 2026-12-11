@@ -1,0 +1,4 @@
+E-reader PocketLabs M01
+SKU: EL-0015
+Weight: 200 grams
+Fictional documentation for the Smart Warehouse course project.

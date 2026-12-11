@@ -1,0 +1,4 @@
+Network Adapter NetForge M01
+SKU: EL-0028
+Weight: 50 grams
+Fictional documentation for the Smart Warehouse course project.
