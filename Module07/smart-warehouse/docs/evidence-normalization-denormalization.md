@@ -1,4 +1,4 @@
-# Evidence – Normalization - Denormalization
+# Evidence – Normalization/Denormalization
 
 ## 1. Index
 
