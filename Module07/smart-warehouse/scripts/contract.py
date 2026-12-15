@@ -173,8 +173,11 @@ def make_engine(db_path=DB_PATH):
 def verify_schema(engine):
     metadata = MetaData()
     inspector = inspect(engine)
-    if set(inspector.get_table_names()) != set(MODELS):
-        raise AssertionError("Unexpected database tables; check the database version")
+    expected_tables = set(MODELS) | {"movements"}
+    if set(inspector.get_table_names()) != expected_tables:
+        raise AssertionError(
+            "Unexpected database tables; check the database version"
+    )
     if "inventory" not in inspector.get_view_names():
         raise AssertionError("Inventory view is missing")
     if {c["name"] for c in inspector.get_columns("inventory")} != {

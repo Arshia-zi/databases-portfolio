@@ -137,9 +137,61 @@ CREATE TABLE IF NOT EXISTS orders (
 );
 
 -- ======================================
+-- Table 7: Movements
+-- ======================================
+-- Each movement Unique identifiers for each transaction, product, and employee; 
+-- transaction type; origin and destination locations; quantity of items involved in the 
+-- transaction; and the number of the associated order
+
+CREATE TABLE IF NOT EXISTS movements (
+    movement_id INTEGER PRIMARY KEY,
+
+    product_id INTEGER NOT NULL,
+    employee_id INTEGER NOT NULL,
+
+    movement_type TEXT NOT NULL
+        CHECK (movement_type IN (
+            'INBOUND', 'OUTBOUND', 'MOVE'
+        )),
+
+    from_location_id INTEGER,
+    to_location_id INTEGER,
+
+    quantity INTEGER NOT NULL
+        CHECK (typeof(quantity) = 'integer'
+               AND quantity > 0),
+
+    order_id INTEGER,
+
+    movement_date TEXT NOT NULL
+        DEFAULT CURRENT_TIMESTAMP,
+
+    FOREIGN KEY (product_id)
+        REFERENCES products(product_id),
+
+    FOREIGN KEY (employee_id)
+        REFERENCES employees(employee_id),
+
+    FOREIGN KEY (from_location_id)
+        REFERENCES locations(location_id),
+
+    FOREIGN KEY (to_location_id)
+        REFERENCES locations(location_id),
+
+    FOREIGN KEY (order_id)
+        REFERENCES orders(order_id)
+);
+
+-- ======================================
 -- View 1: Inventory (Current Stock)
 -- ======================================
 CREATE VIEW IF NOT EXISTS inventory AS
 SELECT product_id, location_id, quantity
 FROM products
 WHERE quantity > 0;
+
+-- ======================================
+-- Index 1: Inventory (Location of Product)
+-- ======================================
+CREATE INDEX IF NOT EXISTS idx_products_location
+ON products(location_id);

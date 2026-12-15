@@ -10,6 +10,11 @@ erDiagram
     customers ||..o{ orders : places
     employees |o..o{ orders : handles
     products ||..o{ orders : ordered_in
+    products ||..o{ movements : moved_in
+    employees ||..o{ movements : performs
+    locations |o..o{ movements : source
+    locations |o..o{ movements : destination
+    orders |o..o{ movements : relates_to
 
     categories {
         INTEGER category_id PK
@@ -70,6 +75,18 @@ erDiagram
         TEXT order_date
         TEXT status
     }
+
+    movements {
+        INTEGER movement_id PK
+        INTEGER product_id FK
+        INTEGER employee_id FK
+        TEXT movement_type
+        INTEGER from_location_id FK
+        INTEGER to_location_id FK
+        INTEGER quantity
+        INTEGER order_id FK
+        TEXT movement_date
+    }
 ```
 
 ## Legend
@@ -80,7 +97,9 @@ erDiagram
 - Each product belongs to exactly one category and one current location.
 - Each order references exactly one customer and one product, and optionally one employee.
 - Each location has zero or one allowed category. A storage location must have one; a packing location may have none.
-- All six foreign-key relationships are non-identifying; child records have their own primary keys.
+- Each movement references exactly one product and one employee, and optionally one order.
+- A movement may reference a source location and a destination location. INBOUND uses no source, OUTBOUND uses no destination, and MOVE uses both.
+- All eleven foreign-key relationships are non-identifying; child records have their own primary keys.
 
 ## Composite Unique Constraint
 
@@ -92,8 +111,9 @@ The `inventory` view reads `product_id`, `location_id` and `quantity` from `prod
 
 ## Scope and Limitations
 
-- Six tables, six foreign keys and one view.
+- Seven tables, eleven foreign keys and one view.
 - One location per SKU at a time; partial transfers between locations are not supported.
 - One product type per order, with one or more units.
 - At most one documentation path per product.
-- No product movement history or movement-specific employee attribution. Employees may be assigned to orders.
+- Movement history stores the product, responsible employee, movement type, quantity, timestamp, source and destination, and optional order. Existing stock is the opening snapshot.
+- `idx_products_location` indexes `products(location_id)` for stock and capacity queries.
