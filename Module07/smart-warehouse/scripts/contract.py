@@ -1,4 +1,4 @@
-"""Smart Warehouse v2: row validation and SQLite schema verification."""
+"""Smart Warehouse: CSV row validation and SQLite schema verification."""
 from datetime import datetime
 from pathlib import Path, PurePosixPath, PureWindowsPath
 import re
@@ -54,7 +54,7 @@ class Row(BaseModel):
 
 
 # ======================================
-# 2. Pydantic models for the six tables
+# 2. Pydantic models for the six CSV source tables
 # ======================================
 
 class Category(Row):
@@ -132,6 +132,7 @@ class Order(Row):
 # 3. Table mapping and foreign keys
 # ======================================
 # Dependency order: parent rows must be imported before child rows.
+# MODELS contains only the initial CSV snapshot; movements is generated at runtime.
 MODELS = {
     "categories": Category,
     "locations": Location,
@@ -141,6 +142,13 @@ MODELS = {
     "orders": Order,
 }
 
+# Schema verification includes the runtime table, without adding it to ingestion.
+EXPECTED_COLUMNS = {name: tuple(model.model_fields) for name, model in MODELS.items()}
+EXPECTED_COLUMNS["movements"] = (
+    "movement_id", "product_id", "employee_id", "movement_type",
+    "from_location_id", "to_location_id", "quantity", "order_id", "movement_date",
+)
+
 EXPECTED_FKS = {
     "locations": {("allowed_category_id", "categories", "category_id")},
     "products": {("category_id", "categories", "category_id"),
@@ -148,6 +156,11 @@ EXPECTED_FKS = {
     "orders": {("customer_id", "customers", "customer_id"),
                ("assigned_employee_id", "employees", "employee_id"),
                ("product_id", "products", "product_id")},
+    "movements": {("product_id", "products", "product_id"),
+                  ("employee_id", "employees", "employee_id"),
+                  ("from_location_id", "locations", "location_id"),
+                  ("to_location_id", "locations", "location_id"),
+                  ("order_id", "orders", "order_id")},
 }
 
 # ======================================
@@ -173,11 +186,13 @@ def make_engine(db_path=DB_PATH):
 def verify_schema(engine):
     metadata = MetaData()
     inspector = inspect(engine)
-    expected_tables = set(MODELS) | {"movements"}
-    if set(inspector.get_table_names()) != expected_tables:
+    actual_tables = set(inspector.get_table_names())
+    expected_tables = set(EXPECTED_COLUMNS)
+    if actual_tables != expected_tables:
         raise AssertionError(
-            "Unexpected database tables; check the database version"
-    )
+            f"Database table mismatch: missing={sorted(expected_tables - actual_tables)}, "
+            f"unexpected={sorted(actual_tables - expected_tables)}"
+        )
     if "inventory" not in inspector.get_view_names():
         raise AssertionError("Inventory view is missing")
     if {c["name"] for c in inspector.get_columns("inventory")} != {
@@ -185,11 +200,11 @@ def verify_schema(engine):
     }:
         raise AssertionError("Inventory view column mismatch")
 
-    for name, model in MODELS.items():
+    for name, columns in EXPECTED_COLUMNS.items():
         table = Table(name, metadata, autoload_with=engine)
-        if set(table.columns.keys()) != set(model.model_fields):
+        if set(table.columns.keys()) != set(columns):
             raise AssertionError(f"Column mismatch: {name}")
-        if list(table.primary_key.columns.keys()) != [next(iter(model.model_fields))]:
+        if list(table.primary_key.columns.keys()) != [columns[0]]:
             raise AssertionError(f"Primary key mismatch: {name}")
         actual_fks = {
             (fk.parent.name, fk.column.table.name, fk.column.name)
@@ -203,7 +218,9 @@ def verify_schema(engine):
             raise AssertionError("Foreign keys are disabled")
         if connection.exec_driver_sql("PRAGMA foreign_key_check").fetchall():
             raise AssertionError("Foreign key violations found")
-    print("Schema check passed: 6 tables, 6 foreign keys and inventory view.")
+    fk_count = sum(len(keys) for keys in EXPECTED_FKS.values())
+    print(f"Schema check passed: {len(EXPECTED_COLUMNS)} tables, "
+          f"{fk_count} foreign keys and inventory view.")
     return metadata
 
 

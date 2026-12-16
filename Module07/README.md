@@ -1,74 +1,318 @@
-# Smart Warehouse — Project Charter
+# Smart Warehouse
 
-## 1. Organization and Problem
 
-A small electronics warehouse manages its inventory, storage locations, product documentation and customer orders using paper-based records.
+## 1. Project Story
 
-Alex Müller, the technical engineer responsible for warehouse operations, wants to digitlize these processes to reduce errors, improve organization and make information easier to access.
+Alex Müller, a technical engineer responsible for an electronics warehouse, faces increasing difficulties managing inventory, storage locations, product documentation and customer orders through paper-based records. To improve warehouse efficiency and reduce human errors, Alex hires a team of four database developers. Each developer works with warehouse employees to identify operational problems and implement appropriate solutions.
 
-## 2. Actors
+### Database Design and Data Management
+Daniel Weber, a warehouse manager, struggles to access reliable information about product availability, storage locations and customer orders because records are maintained separately.
 
-- Alex Müller — Technical engineer responsible for warehouse operations and stock decisions.
-- Sarah — Warehouse employee responsible for locating, moving and picking products.
-- Daniel — Warehouse employee responsible for checking and organizing incoming stock.
-- Laura — Customer placing product orders.
+The first developer addresses this problem by designing a relational SQLite database consisting of six interconnected tables. A reproducible data generator, automated ingestion process, ER diagram and data contract are developed. The initial system is successfully tested with 171 records, 19 validation tests and seven SQL queries.
 
-## 3. Decision and First Query
+### Normalization and Denormalization
+Mina Wagner, another warehouse manager, questions whether the newly introduced database structure provides the most efficient way of organizing and retrieving information.
 
-**Decision:** Can a customer order be fulfilled using the currently available stock, or does the warehouse need to replenish its inventory?
+The second developer analyzes the existing database structure, investigates normalization and evaluates alternative denormalized structures. Experimental comparisons are conducted to assess the trade-off between data redundancy, consistency and query performance.
 
-**First query:** Where exactly is the requested product stored, and how many units are available?
+### Warehouse Operations and User Interface
+Jonas Klein, an order picker, explains that employees can now access inventory information but still lack a practical way to manage and track physical warehouse operations.
 
-## 4. Workflows
+The third developer extends the database with a movements table and implements INBOUND, MOVE and OUTBOUND operations. Database transactions ensure consistent updates, bound parameters protect against SQL injection, and indexes support efficient queries. These mechanisms are evaluated through functional tests and performance measurements.
 
-**Inventory management:** Locate product → Check quantity and storage location → Validate proposed location → Update storage location or reject invalid operation.
+A Streamlit application is developed to allow employees to manage inventory, prepare and ship orders, inspect movement history and access diagnostic tools without programming knowledge.
 
-**Order management:** Pending → Picking → Packed → Shipped.
+### Data Integrity and Error Prevention
+Lena Schmidt, a warehouse worker, reports that employees occasionally place products in incorrect locations, exceed storage capacities or make mistakes during order processing. Newly employed workers are particularly vulnerable to these errors.
 
-Orders may also be cancelled or returned, subject to the implemented business rules.
+The fourth developer introduces database constraints and triggers to enforce storage restrictions, capacity limits, employee assignments and order status transitions. Additional triggers control stock deduction during shipments, stock restoration after returns and modifications to closed orders.
 
-## 5. Use Cases and Queries
+By combining these four contributions, the team develops a digital warehouse management system that connects reliable data organization, efficient queries, practical warehouse operations and automated error prevention.
 
-1. Display products and their categories.
-2. Find products, exact storage locations and available quantities.
-3. Identify products below their reorder levels.
-4. Display orders assigned to each employee.
-5. Check occupied and remaining storage capacity.
-6. Display customer orders, statuses and total prices.
-7. Access product documentation.
+## 2. Team and Project Plan
 
-## 6. Project Scope
+### Arisha:
 
-The project uses Modules 1–5:
+- 
 
-- Reproducible data generation and ingestion.
-- Relational schema, ER diagram and data contracts.
-- SQL queries, indexes, query profiling and injection protection.
-- Constraints, triggers and error handling.
-- Normalization and measured denormalization.
+### Hadi:
 
-The main end-to-end demonstration focuses on finding a requested product, checking its availability and safely managing its storage location through a usable interface.
+- 
 
-## 7. Data Architecture
+### Artem:
 
-The main system uses a local SQLite database named `warehouse_v2.db`, containing six tables and one inventory view.
+- Movement history as a Table
+- INBOUND
+- MOVE
+- OUTBOUND
+- Bound parameters
+- Indexes
+- Quary plan 
+- Timings
+- Performance testing
+- Streamlit interface
 
-Python scripts generate reproducible synthetic CSV data and validate it before ingestion.
+### Ian:
 
-The database runs locally because the project represents a single warehouse and does not require a separate database server.
+- 
 
-A separate experimental database copy may be used for normalization and denormalization benchmarks.
+## 3. Implementation and Evidence
 
-## 8. Project Limitations
+### Arisha:
 
-To keep the project manageable for four students:
+- 
 
-- Each product type has one current storage location.
-- Each order contains one product type.
-- Historical product movements are not recorded.
-- Each product has at most one documentation file path.
-- Payment processing, supplier management, cloud infrastructure and multiple warehouses are outside the project scope.
+### Hadi:
 
-## 9. Personal Relevance
+- 
 
-The project connects database engineering with Mechatronics and Automation by demonstrating how reliable digital information can support the organization and control of physical industrial processes.
+### Artem:
+
+- Database extension - Extended the existing SQLite database by adding the movements table to record warehouse operations. 
+
+- Diagram extension - Updated the SQL schema, ER diagram, data contract and schema validation to reflect the new table and its relationships while preserving compatibility with the existing data generation and ingestion processes.
+
+- Data contract extension - Extended the existing database schema validation to include the new movements table while preserving the original CSV validation and ingestion processes.
+
+- Inventory management — Product search, stock availability, exact storage locations, reorder levels and storage capacity calculations.
+
+- INBOUND operations — Registration of incoming stock with employee, category, location and capacity validation.
+- MOVE operations — Transfer of products between warehouse locations, including movement to packing areas and order packing confirmation.
+
+- OUTBOUND operations — Shipment of packed customer orders, stock deduction and automatic order status updates.
+- Movement history — Recording of completed warehouse operations, including employees, products, quantities, locations, timestamps and related orders.
+
+- Transaction management — Atomic execution of warehouse operations using COMMIT and ROLLBACK to prevent incomplete database changes.
+
+- Bound parameters — Parameterized SQL queries to separate user input from SQL instructions.
+
+- SQL injection testing — Experimental demonstration in which an unsafe query returned 30 records, while the parameterized query returned zero records for the same injection attempt.
+
+- Index optimization — Implementation of idx_products_location to support efficient product searches by storage location.
+
+- Query execution analysis — Comparison of execution strategies using EXPLAIN QUERY PLAN, demonstrating the difference between full table scans and indexed searches.
+
+- Performance benchmarking — Measurement of query execution and transaction times, including 1,000 query executions with and without the index. The results confirmed index usage, although performance improvements varied between measurements.
+
+- Streamlit interface — A browser-based application providing warehouse operations, inventory monitoring, database exploration, movement history and interactive diagnostic tests.
+
+- Business rule validation — Prevention of invalid warehouse operations involving insufficient stock, incompatible categories, insufficient capacity and incorrect order statuses.
+
+- Data consistency management — Detection and controlled correction of inconsistencies between packed orders and product locations.
+
+- CSV export — Export of completed warehouse operations for external analysis and documentation.
+
+- Functional testing and evidence — Verification of warehouse operations through both the terminal and Streamlit, supported by screenshots, exported records, execution plans and measured performance results.
+
+- Data persistence — Permanent storage of successful warehouse operations in SQLite, with data retained after restarting the application.
+
+### Ian:
+
+- 
+
+## 4. Cut List and Scope Limitations
+
+### Arisha:
+
+- 
+
+### Hadi:
+
+- 
+
+### Artem:
+
+- 
+
+### Ian:
+
+- 
+
+## 5. Data Location and Project Structure
+
+The project is organized into five main directories: database, data_v2, documents, scripts and docs. Each directory has a specific responsibility.
+
+### Root directory
+- README.md — Provides an overview of the project, its objectives, functionality and instructions for installation and use.
+- app.py — The Streamlit application that provides the graphical user interface and connects warehouse operations, database queries and diagnostic tests.
+
+### database/
+Contains the SQLite database and its structural definition.
+- schema.sql — Defines database tables, relationships, primary keys, foreign keys, constraints, indexes and the inventory view.
+- warehouse_v2.db — The operational SQLite database containing products, storage locations, employees, customers, orders and movement history.
+
+### data_v2/
+Contains reproducibly generated synthetic datasets used to establish the initial warehouse state.
+- categories.csv — Product categories and their descriptions.
+- customers.csv — Customer names, contact information and geographical information.
+- employees.csv — Employee information, roles, employment dates and activity status.
+- locations.csv — Warehouse storage and packing locations, their addresses, capacities and permitted product categories.
+- products.csv — Product information, SKU identifiers, prices, weights, reorder levels, stock quantities, storage locations and documentation paths.
+- orders.csv — Customer orders, ordered quantities, prices, assigned employees and order statuses.
+- movements.csv — Exported history of completed inbound, movement and outbound operations.
+Unlike the other CSV files, movements.csv is generated from operational database records and is not used during initial data ingestion.
+documents/
+Contains product-related documentation referenced by the database.
+- generated_v2/ — Contains automatically generated text documents for individual products.
+- EL-0001.txt – EL-0030.txt — Individual product documentation files containing product names, SKU identifiers, weights and basic descriptions.
+The corresponding document path is stored in the products table.
+
+### scripts/
+Contains Python scripts responsible for database preparation, warehouse operations, validation and testing.
+- generate_data.py — Generates reproducible synthetic CSV datasets and product documentation. Supports small and large datasets using a fixed random seed.
+- contract.py — Defines data validation models and verifies the database structure, columns, primary keys, foreign keys and inventory view.
+- ingest.py — Reads and validates the initial CSV datasets, checks relationships between records and imports them into SQLite without introducing duplicates.
+- test_queries.py — Executes read-only SQL queries to demonstrate product searches, inventory information, storage capacity, employee assignments and customer orders.
+- inbound.py — Registers incoming products, validates employees and storage locations, checks available capacity, increases stock quantities and records the operation.
+- move.py — Transfers products between warehouse locations, validates capacity and category compatibility, supports order packing and records completed movements.
+- outbound.py — Processes packed customer orders, checks stock availability, deducts the shipped quantity, updates the order status and records the shipment.
+- export_movements.py — Exports the movement history from SQLite into a CSV file without modifying the database.
+- test_injection.py — Demonstrates the difference between vulnerable SQL string construction and secure bound parameters.
+- index_benchmark.py — Compares query execution plans and execution times before and after creating an index. The experiment is performed on a temporary database copy without modifying the operational database.
+The automatically generated __pycache__/ directory contains compiled Python cache files and is not required for distribution or installation.
+
+### docs/
+Contains organizational documentation, technical specifications and testing evidence.
+- charter.md — Describes the warehouse problem, project objectives, actors, business workflows and project scope.
+- team.md — Intended to document team members and their responsibilities.
+- backlog.md — Intended to document planned development tasks and implementation priorities.
+- requirements.md — Intended to describe functional requirements, business rules and system limitations.
+- data-contract.md — Defines data formats, validation requirements, warehouse operations and consistency rules.
+- er-diagram.md — Visualizes database entities, attributes and relationships using Mermaid.
+- ai-log.md — Intended to document the use of artificial intelligence during development, including generated suggestions, debugging assistance and human verification.
+- evidence-parameters-indexes.md — Documents warehouse operation tests, SQL injection protection, bound parameters, index usage, query execution plans and measured execution times.
+- evidence-parameters-indexes-images/ — Contains screenshots of the warehouse operations, exported movement history, SQL injection test and index benchmark used as supporting evidence.
+
+## 6. Rebuild and Installation
+
+The Smart Warehouse project can be installed and reproduced on another computer without requiring a separate database server. No programming experience is required to launch and use the application.
+
+### Step 1 — Install the required software
+Install Python from the official website: https://www.python.org/downloads/.
+
+Python 3.13 is recommended because it was used during development and testing. During installation on Windows, select the option Add Python to PATH.
+
+Git can be installed from https://git-scm.com/downloads/ if the repository will be cloned using the command line. Alternatively, the project can be downloaded directly from GitHub as a ZIP archive without installing Git.
+
+### Step 2 — Download the project
+Open the project repository on GitHub, click the green Code button and select Download ZIP. Extract the downloaded archive to a directory of your choice.
+
+Open the extracted repository and navigate to Module07/smart-warehouse.
+This directory contains app.py and the five main project directories.
+
+### Step 3 — Open a terminal
+Open the smart-warehouse directory in Visual Studio Code and select Terminal → New Terminal from the top menu.
+
+Alternatively, on Windows, open the directory in File Explorer, enter powershell in the address bar and press Enter.
+
+The terminal must be opened inside smart-warehouse, not in the parent repository directory. Otherwise, Python may be unable to locate the application or its scripts.
+
+### Step 4 — Install Python dependencies
+Enter the following command in the terminal:
+python -m pip install streamlit "pydantic>=2,<3" sqlalchemy
+
+This command installs the libraries required for the project:
+- Streamlit provides the graphical user interface.
+- Pydantic validates the structure and content of incoming data.
+- SQLAlchemy supports database structure verification.
+SQLite and the other standard Python libraries used by the project are already included in Python and do not require separate installation.
+
+The dependencies only need to be installed once for the Python environment being used.
+
+### Step 5 — Prepare the database
+Open the database/ directory and check whether warehouse_v2.db exists.
+
+#### Option A — An up-to-date database already exists
+No database preparation is required. The application can use the existing database directly, including its current inventory, order statuses and movement history.
+
+Proceed to Section 8.
+
+#### Option B — The database does not exist
+A new database must be created using the SQL schema and populated with the initial CSV datasets.
+
+From the smart-warehouse directory, execute:
+python -c "import sqlite3; from pathlib import Path; con=sqlite3.connect('database/warehouse_v2.db'); con.executescript(Path('database/schema.sql').read_text(encoding='utf-8')); con.commit(); con.close()"
+
+
+This command creates the SQLite database and executes the instructions contained in schema.sql.
+
+Next, execute:
+python scripts/ingest.py
+
+
+This imports the initial CSV datasets into the corresponding database tables after validating their content and relationships.
+
+The initial small dataset contains 30 products, 60 locations, 50 orders, 20 customers, 5 employees and 6 product categories, resulting in 171 initial records. Movement history is initially empty.
+
+### Step 6 — Verify the installation
+The database structure and validation rules can be checked by executing:
+python scripts/contract.py
+
+
+The predefined database queries can be tested using:
+python scripts/test_queries.py
+
+
+If both scripts complete successfully, the database is ready for use.
+
+An existing operational database should not be rebuilt or populated again unnecessarily, as it contains inventory changes, updated order statuses and movement history generated during warehouse operations.
+
+## 7. Running the Application
+
+### Step 1 — Start Smart Warehouse
+Open a terminal inside the smart-warehouse directory and execute:
+python -m streamlit run app.py
+
+During the first launch, Streamlit may request an email address. Registration is optional. Leave the field empty and press Enter.
+
+The application should automatically open in the default web browser. If it does not, enter the following address manually:
+
+**http://localhost:8501**
+
+The terminal must remain open while the application is running because it hosts the local application server.
+
+### Step 2 — Navigate through the application
+The navigation menu on the left provides access to five main sections.
+
+#### Dashboard
+
+Provides an overview of the current warehouse state, including the number of products, storage locations, customer orders and recorded movements. Users can inspect current stock quantities and product locations.
+
+#### Operations
+
+Allows warehouse employees to execute the three main warehouse operations:
+- INBOUND: Select an employee, product, quantity and storage location to register incoming stock.
+- MOVE: Select an employee, product and destination to transfer stock between warehouse locations or prepare an order for shipment.
+- OUTBOUND: Select an employee and a prepared customer order to ship the requested quantity and update the order status.
+The application displays current stock, related orders, storage capacity and available locations. Invalid operations are restricted according to the implemented business rules.
+
+After an operation, the application displays its result, SQL query execution plan, query execution time and total transaction time.
+
+#### Database Explorer
+
+Allows users to browse and search database tables without writing SQL queries. This section can be used to inspect products, customers, employees, storage locations, orders and movement records.
+
+#### Movement History
+
+Displays completed warehouse operations together with their timestamps, responsible employees, products, quantities, source locations, destinations and related orders.
+
+The movement history can also be downloaded as a CSV file for documentation or further analysis.
+
+#### Performance & Security
+
+Provides two executable diagnostic tests.
+
+The SQL injection test demonstrates how bound parameters prevent user input from modifying the structure of an SQL query.
+
+The index benchmark compares query execution plans and measured execution times with and without an index. Both tests can be executed directly through the interface without requiring manual SQL commands.
+
+### Step 3 — Save data and close the application
+All successful warehouse operations are automatically saved in the SQLite database. No additional save action is required.
+
+If an operation fails, its transaction is rolled back to prevent incomplete database changes.
+
+To stop the application, return to the terminal and press Ctrl + C. The application can be restarted using the same Streamlit command without reinstalling its dependencies.
+Important information
+The application operates locally. Each computer maintains its own SQLite database, meaning that warehouse operations performed on one computer are not automatically synchronized with other computers.
+
+An internet connection is only required to download the project and install its dependencies. Once installation is complete, the application can be used offline, including during the project presentation.
