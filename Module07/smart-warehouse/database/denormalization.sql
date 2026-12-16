@@ -17,6 +17,9 @@ CREATE TABLE orders_report (
     status TEXT
 );
 
+-- Populate the denormalized reporting table
+-- by combining data from the five original tables
+
 INSERT INTO orders_report (
     order_id,
     order_date,
