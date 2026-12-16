@@ -31,9 +31,19 @@ By combining these four contributions, the team develops a digital warehouse man
 
 ## 2. Team and Project Plan
 
-### Arisha:
+### Arshia:
 
-- 
+- Database schema design
+- SQLite database creation
+- Primary and foreign key relationships
+- ER diagram
+- Reproducible data generation
+- Automated CSV data ingestion
+- Pydantic data validation
+- SQLAlchemy schema verification
+- Data contract
+- Bound parameters
+- SQL query testing
 
 ### Hadi:
 
@@ -58,9 +68,31 @@ By combining these four contributions, the team develops a digital warehouse man
 
 ## 3. Implementation and Evidence
 
-### Arisha:
+### Arshia:
 
-- 
+- Database design - Created the initial SQLite database with six interconnected tables: categories, products, locations, employees, customers and orders.
+
+- Database relationships - Implemented primary keys, foreign keys and database constraints to maintain relationships and data consistency.
+
+- ER diagram - Created an Entity-Relationship diagram representing the database structure and relationships.
+
+- Data generation - Developed a Python script to generate reproducible synthetic warehouse data using a fixed random seed.
+
+- Data ingestion - Implemented an automated CSV ingestion process to validate and import records into SQLite without creating duplicates.
+
+- Data contract - Created Pydantic models to validate incoming records, data types, required fields and values.
+
+- Schema verification - Used SQLAlchemy to inspect and verify the database structure.
+
+- Bound parameters - Implemented parameterized SQL statements during data ingestion to handle input safely and prevent SQL injection.
+
+- SQL query testing - Developed and tested seven SQL queries to verify product information, stock availability, storage locations, reorder levels, employee assignments and customer orders.
+
+- Validation testing - Successfully passed all 19 data contract tests.
+
+- Data verification - Successfully generated and imported 171 records across the six core tables.
+
+- Duplicate prevention - Verified that repeated execution of the ingestion process does not create duplicate records.
 
 ### Hadi:
 
@@ -112,9 +144,15 @@ By combining these four contributions, the team develops a digital warehouse man
 
 ## 4. Cut List and Scope Limitations
 
-### Arisha:
+### Arshia:
 
-- 
+- Separate Order Items Table - Each order directly references one product and its quantity instead of using a separate order_items table.
+
+- Separate Documents Table - Product documentation is represented by file paths stored in the products table instead of a separate documents table.
+
+- Movement History - The initial database design did not include a dedicated movements table. This functionality was introduced later as part of Artem's database extension.
+
+- Large-Scale Dataset - The initial implementation focused on a small, reproducible dataset of 171 records rather than a large-scale dataset.
 
 ### Hadi:
 
