@@ -47,7 +47,19 @@ By combining these four contributions, the team develops a digital warehouse man
 
 ### Hadi:
 
-- 
+- ### Hadi:
+
+- Database normalization analysis (1NF, 2NF, and 3NF)
+- Identification of functional dependencies
+- Evaluation of database table relationships and normalization
+- Denormalization strategy for reporting
+- Creation and population of the `orders_report` table
+- Development of equivalent SQL queries for normalized and denormalized databases
+- SQL query performance benchmarking
+- Execution plan analysis using `EXPLAIN QUERY PLAN`
+- Comparison of query execution times and averages
+- Evaluation of normalization and denormalization trade-offs
+- Documentation of Module 5 results and conclusions
 
 ### Artem:
 
@@ -96,7 +108,27 @@ By combining these four contributions, the team develops a digital warehouse man
 
 ### Hadi:
 
-- 
+- ### Hadi:
+
+- **Normalization analysis** - Analysed the six core database tables against 1NF, 2NF and 3NF, explaining how the design reduces redundancy and maintains data consistency.
+
+- **Functional dependencies** - Identified the functional dependencies between primary keys and their associated attributes in each table.
+
+- **Denormalized table creation** - Created an additional `orders_report` table combining data from orders, customers, products, categories and employees.
+
+- **Data population** - Populated `orders_report` using SQL JOIN operations and verified that it contained all 50 order records.
+
+- **SQL query development** - Developed two equivalent reporting queries: one using JOINs across the normalized tables and another querying the denormalized table.
+
+- **Performance benchmarking** - Executed both queries multiple times, excluded the normalized query's initial warm-up run and calculated the average execution times.
+
+- **Performance results** - Measured an average execution time of 349.165 ms for the normalized query and 312.649 ms for the denormalized query, representing an approximately 10.46% improvement.
+
+- **Execution plan analysis** - Used `EXPLAIN QUERY PLAN` to examine how SQLite executes both queries, identifying four JOIN lookups in the normalized query compared with a single table scan in the denormalized query.
+
+- **Comparative evaluation** - Evaluated the advantages and disadvantages of normalization and denormalization, including query performance, data redundancy and update consistency.
+
+- **Documentation** - Documented the implementation, SQL statements, benchmark results, execution plans and final conclusions for Module 5.
 
 ### Artem:
 
@@ -156,7 +188,17 @@ By combining these four contributions, the team develops a digital warehouse man
 
 ### Hadi:
 
-- 
+- ### Hadi:
+
+- **Storage Size Comparison** - A quantitative comparison of database storage sizes before and after denormalization was not performed, as the focus was placed on query performance and database structure.
+
+- **Update Anomaly Testing** - No separate experiment was conducted to measure the cost of updating duplicated information in the denormalized table. Update anomalies were discussed theoretically.
+
+- **Large-Scale Performance Testing** - Performance benchmarking was limited to the available dataset of 50 orders. Results may differ with larger datasets.
+
+- **Denormalization Scope** - The `orders_report` table was created specifically for reporting and performance comparison. It was not integrated into the main database workflow.
+
+- **Automated Benchmarking** - Query execution times were measured manually rather than through a dedicated automated benchmarking script.
 
 ### Artem:
 
