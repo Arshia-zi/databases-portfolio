@@ -1,0 +1,6 @@
+movement_id,product_id,employee_id,movement_type,from_location_id,to_location_id,quantity,order_id,movement_date
+1,22,5,INBOUND,,32,20,,2026-12-15 23:59:17
+2,22,5,MOVE,32,33,26,,2026-12-15 23:59:36
+3,22,5,MOVE,33,56,26,2,2026-12-16 00:00:06
+4,22,5,OUTBOUND,56,,3,2,2026-12-16 00:00:19
+5,22,5,MOVE,56,32,23,,2026-12-16 00:00:39
