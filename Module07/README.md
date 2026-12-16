@@ -45,9 +45,8 @@ By combining these four contributions, the team develops a digital warehouse man
 - Bound parameters
 - SQL query testing
 
-### Hadi:
 
-- ### Hadi:
+### Hadi:
 
 - Database normalization analysis (1NF, 2NF, and 3NF)
 - Identification of functional dependencies
@@ -108,7 +107,7 @@ By combining these four contributions, the team develops a digital warehouse man
 
 ### Hadi:
 
-- ### Hadi:
+
 
 - **Normalization analysis** - Analysed the six core database tables against 1NF, 2NF and 3NF, explaining how the design reduces redundancy and maintains data consistency.
 
@@ -188,7 +187,7 @@ By combining these four contributions, the team develops a digital warehouse man
 
 ### Hadi:
 
-- ### Hadi:
+
 
 - **Storage Size Comparison** - A quantitative comparison of database storage sizes before and after denormalization was not performed, as the focus was placed on query performance and database structure.
 
