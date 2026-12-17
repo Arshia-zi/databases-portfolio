@@ -75,7 +75,15 @@ By combining these four contributions, the team develops a digital warehouse man
 
 ### Ian:
 
-- 
+- Review of existing database constraints (CHECK, NOT NULL, UNIQUE, foreign keys)
+- Storage restriction trigger (product category must match the location)
+- Storage capacity trigger
+- Protection of locations that already contain stock
+- Employee assignment rule (only active employees)
+- Order status workflow rules
+- Stock deduction on shipment and stock restoration on return
+- Protection of closed orders
+- Clear error messages for rejected operations
 
 ## 3. Implementation and Evidence
 
@@ -106,8 +114,6 @@ By combining these four contributions, the team develops a digital warehouse man
 - Duplicate prevention - Verified that repeated execution of the ingestion process does not create duplicate records.
 
 ### Hadi:
-
-
 
 - **Normalization analysis** - Analysed the six core database tables against 1NF, 2NF and 3NF, explaining how the design reduces redundancy and maintains data consistency.
 
@@ -171,7 +177,27 @@ By combining these four contributions, the team develops a digital warehouse man
 
 ### Ian:
 
-- 
+- Constraint review - Reviewed the constraints already defined in schema.sql (integer and non-negative stock, positive capacity, valid roles, location types and order statuses, foreign keys) and identified the rules that cannot be expressed as a column constraint because they depend on other rows or tables.
+
+- Storage restriction trigger - Prevents a product from being inserted into, or moved to, a storage location whose allowed category differs from the product's category. Packing locations have no allowed category and accept any product.
+
+- Capacity trigger - Prevents the total quantity of all products in a location from exceeding its capacity, both when a product is added and when its quantity or location is updated. On updates, the product's own previous quantity is not counted twice.
+
+- Location protection - Prevents a location from being shrunk below the stock it currently holds or being assigned a different category while it still contains products of other categories.
+
+- Employee assignment rule - Prevents orders from being assigned to inactive employees. An order without an employee cannot move to picking.
+
+- Order status workflow - Only allows PENDING → PICKING → PACKED → SHIPPED, cancellation before shipping and return after shipping. Skipped steps and changes to CANCELLED or RETURNED orders are rejected.
+
+- Shipment trigger - Rejects a shipment larger than the current stock. When an order becomes SHIPPED, the shipped quantity is deducted from the product exactly once.
+
+- Return trigger - When a shipped order becomes RETURNED, the quantity is restored exactly once. If the restored stock would exceed the location capacity, the return is rejected.
+
+- Closed order protection - Prevents the product and quantity of shipped, returned or cancelled orders from being changed, so that deducted or restored stock always matches the order.
+
+- Readable error messages - Every trigger rejects the operation with a message that names the broken rule, for example "Wrong storage section", "Over capacity" or "Not enough stock".
+
+- Atomic rejection - A rejected operation is rolled back completely, including stock changes made by other triggers, so the database is never left half-updated.
 
 ## 4. Cut List and Scope Limitations
 
@@ -186,8 +212,6 @@ By combining these four contributions, the team develops a digital warehouse man
 - Large-Scale Dataset - The initial implementation focused on a small, reproducible dataset of 171 records rather than a large-scale dataset.
 
 ### Hadi:
-
-
 
 - **Storage Size Comparison** - A quantitative comparison of database storage sizes before and after denormalization was not performed, as the focus was placed on query performance and database structure.
 
@@ -213,7 +237,17 @@ By combining these four contributions, the team develops a digital warehouse man
 
 ### Ian:
 
-- 
+- Fixed error messages - SQLite does not allow dynamic values in trigger error messages. The messages name the broken rule but not the specific product or location.
+
+- No stock reservation - Open orders do not reserve stock. Stock is checked and deducted only when an order is shipped, so the first order to ship wins if several orders need the same units.
+
+- No partial shipments or returns - Orders are shipped and returned in full, as defined in the data contract.
+
+- No movement logging in triggers - The triggers enforce rules and adjust stock but do not write to the movements table. Movement history remains the responsibility of the warehouse operation scripts.
+
+- No role-based permissions - The triggers check that an employee is active but not whether the employee's role permits the operation.
+
+- Historical orders are not re-validated - Status rules apply to status changes, not to inserted records, so the imported order snapshot is not checked against the workflow.
 
 ## 5. Data Location and Project Structure
 
