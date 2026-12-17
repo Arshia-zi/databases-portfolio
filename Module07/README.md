@@ -201,7 +201,15 @@ By combining these four contributions, the team develops a digital warehouse man
 
 ### Artem:
 
-- 
+- No user authentication or access control — Employees are identified through existing database records without individual login accounts or role-based permissions.
+
+- No hardware integration — Barcode scanners, RFID readers and automated warehouse equipment are not integrated.
+
+- No centralized database or synchronization — The application uses a local SQLite database. Changes are not automatically synchronized between different computers.
+
+- Limited performance optimization — Indexing and performance measurements focus on selected warehouse queries rather than comprehensive database optimization.
+
+- No production deployment — The Streamlit application serves as a functional prototype rather than a production-ready warehouse management system.
 
 ### Ian:
 
