@@ -8,7 +8,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 DB_PATH = Path(sys.argv[1]) if len(sys.argv) > 1 else HERE.parents[0] / "database" / "warehouse_v2.db"
-TRIGGERS = HERE / "triggers.sql"
+TRIGGERS = HERE.parent / "database" / "triggers.sql"
 
 
 def open_copy():
