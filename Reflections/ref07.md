@@ -25,7 +25,7 @@ One of the most difficult parts was keeping the database structure, generated da
 
 -Was there any good/fun “struggling” or exploration? Anything where you should reach out to peers or instructors?
 
-
+An interesting challenge appeared when we started integrating our individual contributions. I first designed and implemented the initial database with six core tables, which provided the foundation for Artem to develop his warehouse operations. He later extended the database by adding a separate movements table to record INBOUND, MOVE and OUTBOUND operations. When we integrated the Streamlit application, my existing local database did not yet contain this new table, so the application produced errors. Instead of deleting the database and importing everything again, I backed it up and applied the updated SQL schema to create the missing table. I verified that the table existed and that there were no foreign-key violations. This experience taught me how important it is to coordinate database changes between team members and keep the database structure synchronized with the latest version of the project.
 
 ## Interaction with peers and instructors
 
