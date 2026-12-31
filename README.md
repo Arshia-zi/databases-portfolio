@@ -8,24 +8,24 @@ My partners are:
 - Artem Degtiarev [portfolio link](https://github.com/Asckord/Asckord-HSBI-Databases)
 
 In my team for the final project, I also had the following members:
-- <replace these pointy brackets with their full name>, [portfolio link]()
-- <replace these pointy brackets with their full name>, [portfolio link]()
+- [Artem Degtiarev](https://github.com/Asckord/Asckord-HSBI-Databases), [Abdul Hadi](https://github.com/Xx3n0n/Portfolio---Database), [Ian Edgar Arceo](https://github.com/IEdArc08/databases-portfolio)
 
-Our team final project repository is [here]()
+Our team final project repository is [here](https://github.com/Arshia-zi/databases-portfolio/tree/main/Module07)
 
 My personal profile and expectations, you can find [here](https://github.com/Arshia-zi).
 
 ## Table of Contents
 
-- [Module 1: IoT Introduction](Module01/README.md), 
-  [Reflection 1](Reflections/ref01.md)
-- [Module 2: Hardware and Basic Electronics](Module02/README.md),
-  [Reflection 2](Reflections/ref02.md), [Reflection 3](Reflections/ref03.md)
-- ...
+- [Module 1: IoT Introduction](https://github.com/Arshia-zi/databases-portfolio/tree/main/Module01), 
+  [Reflection 1](https://github.com/Arshia-zi/databases-portfolio/blob/main/Reflections/ref01.md)
+- [Module 2: Hardware and Basic Electronics](https://github.com/Arshia-zi/databases-portfolio/tree/main/Module02),
+  [Reflection 2](https://github.com/Arshia-zi/databases-portfolio/blob/main/Reflections/ref02.md), [Reflection 3](Reflections/ref03.md)
+- [Module 3: ](),
+  [Reflection 3]()
 
 ## Miscellanious
 
-- [Hardware in my/our possession](Hardware/README.md)
+- The App and how to run the Database app we made, [click here](https://github.com/Arshia-zi/databases-portfolio/blob/main/Module07/README.md#6-rebuild-and-installation)
 
 
 >
